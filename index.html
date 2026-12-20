@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152b">
+<title>Biochemistry CAT 1 | Practice Examination</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c33;--panel2:#1b2744;--line:#2b3a5d;--text:#f4f6ff;--muted:#aab5d0;--accent:#8b7cff;--accent2:#36c9bd;--gold:#f2c66d;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#252354 0,transparent 32%),linear-gradient(145deg,#090e1d,#111a31 60%,#10152b);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:22px 16px 50px}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand strong{letter-spacing:.12em;font-size:12px;color:#c9c3ff}.brand span{font-size:12px;color:var(--muted)}
+.card{background:linear-gradient(160deg,rgba(25,35,64,.97),rgba(17,25,46,.98));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 55px #0005}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.08;margin:10px 0 12px}h2{margin:0 0 12px;font-size:24px}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+p{color:var(--muted);line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:22px}.stat small{color:var(--muted)}
+input{width:100%;background:#0c1428;border:1px solid var(--line);border-radius:12px;padding:15px;color:white;font-size:16px;margin:8px 0 15px;outline:none}input:focus{border-color:var(--accent)}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(100deg,#7867ff,#4e8cff);color:white;width:100%;box-shadow:0 8px 24px #665bff44}.secondary{background:#263452;color:white}.hidden{display:none!important}
+.examtop{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px}.pill{padding:9px 12px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);font-size:13px;color:var(--muted)}.timer{font-variant-numeric:tabular-nums;font-weight:850;color:var(--gold);font-size:22px}.timer.warn{color:var(--danger)}
+.progress{height:7px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:12px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+.qmeta{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.question{font-size:clamp(19px,4vw,24px);line-height:1.4;margin:13px 0 22px}.options{display:grid;gap:11px}.option{display:flex;align-items:flex-start;gap:12px;text-align:left;background:#101a31;border:1px solid var(--line);color:var(--text);width:100%;font-weight:550;line-height:1.45;padding:15px;border-radius:13px}.option .letter{flex:0 0 27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#ffffff12;color:#c9c3ff;font-weight:850}.option.selected{border-color:var(--accent2);background:#17343b}.option.selected .letter{background:var(--accent2);color:#071b1b}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.actions button{flex:1}.note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+.result-score{font-size:54px;font-weight:900;color:var(--accent2);margin:8px 0}.review{border-top:1px solid var(--line);padding:15px 0}.correct{color:#65dfb0}.incorrect{color:#ff9a9a}.small{font-size:13px;color:var(--muted)}
+@media(max-width:520px){.card{padding:19px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:19px}.brand{margin-bottom:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><strong>ACADEMIC PRACTICE SERIES</strong><span>Biochemistry · CAT 1</span></div>
+  <section id="intro" class="card">
+    <div class="eyebrow">Practice examination</div>
+    <h1>Biochemistry<br>CAT 1</h1>
+    <p>Foundations of biochemistry, lipids, proteins, carbohydrates and enzymes. Choose the single best answer for each question.</p>
+    <div class="stats">
+      <div class="stat"><b>50</b><small>Questions</small></div>
+      <div class="stat"><b>50 min</b><small>Total time</small></div>
+      <div class="stat"><b>60 sec</b><small>Per question</small></div>
+    </div>
+    <label for="candidate"><b>Candidate name</b></label>
+    <input id="candidate" maxlength="60" placeholder="Enter your name" autocomplete="name">
+    <p class="small">Rules: one attempt per page session; one answer per question; unanswered questions are marked incorrect. Each question advances automatically after 60 seconds. Keep your device connected to the internet.</p>
+    <button class="primary" id="start">START EXAM</button>
+    <p class="note">Independent practice assessment · Not an official MUHAS examination</p>
+  </section>
+
+  <section id="exam" class="card hidden">
+    <div class="examtop"><span class="pill" id="candidateLabel">Candidate</span><span class="pill">Question <b id="qnum">1</b>/50</span><span class="timer" id="timer">01:00</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qmeta" id="topic">Foundations</div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="secondary" id="next">Next question</button></div>
+    <div class="note">Your selected answer is saved automatically on this device.</div>
+  </section>
+
+  <section id="results" class="card hidden">
+    <div class="eyebrow">Examination completed</div>
+    <h2 id="resultTitle">Your result</h2>
+    <div class="result-score" id="score">0/50</div>
+    <p id="summary"></p>
+    <div class="stats">
+      <div class="stat"><b id="correctCount">0</b><small>Correct</small></div>
+      <div class="stat"><b id="wrongCount">0</b><small>Incorrect / blank</small></div>
+      <div class="stat"><b id="percent">0%</b><small>Percentage</small></div>
+    </div>
+    <button class="secondary" id="toggleReview" style="width:100%">Show answer review</button>
+    <div id="review" class="hidden" style="margin-top:18px"></div>
+    <p class="note">This result is stored only in this browser session. Take a screenshot if you want to keep it.</p>
+  </section>
+</div>
+<script>
+const questions = [
+{t:"Foundations of Biochemistry",q:"Biochemistry is primarily concerned with the study of:",o:["The chemical processes and substances in living organisms","The classification of rocks and minerals","The movement of planets","The structure of machines"],a:0},
+{t:"Foundations of Biochemistry",q:"Which element forms the backbone of most biological organic molecules?",o:["Sodium","Carbon","Calcium","Iron"],a:1},
+{t:"Foundations of Biochemistry",q:"The major solvent in most living cells is:",o:["Ethanol","Benzene","Water","Chloroform"],a:2},
+{t:"Foundations of Biochemistry",q:"A solution with a pH of 3 is:",o:["Acidic","Neutral","Alkaline","Always a buffer"],a:0},
+{t:"Foundations of Biochemistry",q:"A buffer solution resists changes in:",o:["Temperature only","pH when small amounts of acid or base are added","Volume only","Colour"],a:1},
+{t:"Foundations of Biochemistry",q:"Which type of bond involves the sharing of electron pairs?",o:["Ionic bond","Hydrogen bond","Covalent bond","Van der Waals interaction"],a:2},
+{t:"Foundations of Biochemistry",q:"The basic structural and functional unit of living organisms is the:",o:["Atom","Cell","Tissue","Organ"],a:1},
+{t:"Foundations of Biochemistry",q:"Which statement best describes metabolism?",o:["All chemical reactions occurring in an organism","Only digestion of food","Only breakdown of proteins","Movement of substances across membranes"],a:0},
+{t:"Foundations of Biochemistry",q:"Catabolism refers to reactions that generally:",o:["Build larger molecules using energy","Break down molecules and release energy","Store genetic information","Produce only structural proteins"],a:1},
+{t:"Foundations of Biochemistry",q:"Anabolism refers to reactions that generally:",o:["Break down glucose","Release energy by oxidation only","Build complex molecules from simpler substances","Remove all enzymes from cells"],a:2},
+{t:"Lipids",q:"Which property is characteristic of most lipids?",o:["They are generally insoluble in water","They are all polymers of amino acids","They dissolve readily in water","They contain no carbon"],a:0},
+{t:"Lipids",q:"A triglyceride consists of:",o:["Three amino acids and glycerol","Glycerol and three fatty acids","Three glucose molecules","Glycerol and three phosphate groups"],a:1},
+{t:"Lipids",q:"The bond formed between glycerol and a fatty acid in a triacylglycerol is an:",o:["Peptide bond","Glycosidic bond","Ester bond","Hydrogen bond"],a:2},
+{t:"Lipids",q:"A saturated fatty acid contains:",o:["One or more carbon-carbon double bonds","No carbon-carbon double bonds","A phosphate group in every molecule","Only three carbon atoms"],a:1},
+{t:"Lipids",q:"An unsaturated fatty acid contains:",o:["At least one carbon-carbon double bond","No carbon-carbon bonds","Only single bonds between all carbon atoms","A peptide linkage"],a:0},
+{t:"Lipids",q:"Which lipid is a major component of cell membranes?",o:["Triacylglycerol only","Phospholipid","Glycogen","Cellulose"],a:1},
+{t:"Lipids",q:"The amphipathic nature of phospholipids means they have:",o:["Only hydrophobic regions","Only hydrophilic regions","Both hydrophilic and hydrophobic regions","No interaction with water"],a:2},
+{t:"Lipids",q:"Which of the following is a sterol?",o:["Cholesterol","Glycine","Maltose","Palmitic acid"],a:0},
+{t:"Lipids",q:"The principal storage form of fat in humans is:",o:["Phosphatidylcholine","Triacylglycerol","Cholesterol ester only in membranes","Bile salt"],a:1},
+{t:"Lipids",q:"Essential fatty acids are called essential because they:",o:["Cannot be synthesized adequately by the human body and must be obtained from the diet","Are found only in the liver","Are not used by cells","Contain no double bonds"],a:0},
+{t:"Proteins",q:"The basic building blocks of proteins are:",o:["Monosaccharides","Nucleotides","Amino acids","Fatty acids"],a:2},
+{t:"Proteins",q:"A peptide bond forms between the:",o:["Two amino groups","Carboxyl group of one amino acid and amino group of another","Two R groups only","Two phosphate groups"],a:1},
+{t:"Proteins",q:"Which part of an amino acid differs among the standard amino acids?",o:["The alpha carbon","The amino group","The carboxyl group","The side chain (R group)"],a:3},
+{t:"Proteins",q:"At physiological pH, many free amino acids exist predominantly as:",o:["Zwitterions","Completely uncharged molecules","Strongly nonpolar gases","Fatty acid salts"],a:0},
+{t:"Proteins",q:"The primary structure of a protein refers to its:",o:["Overall three-dimensional shape","Sequence of amino acids","Arrangement of several subunits","Alpha helices only"],a:1},
+{t:"Proteins",q:"Alpha helices and beta-pleated sheets are examples of:",o:["Primary structure","Secondary structure","Tertiary structure only","Quaternary structure"],a:1},
+{t:"Proteins",q:"The tertiary structure of a protein describes its:",o:["Linear amino acid sequence","Local peptide-bond formation","Overall three-dimensional folding of one polypeptide chain","Number of chromosomes"],a:2},
+{t:"Proteins",q:"Quaternary structure is present in a protein that:",o:["Contains only one amino acid","Has multiple polypeptide subunits associated together","Has no peptide bonds","Is always a membrane lipid"],a:1},
+{t:"Proteins",q:"Which interaction can form a covalent cross-link between cysteine residues?",o:["Disulfide bond","Glycosidic bond","Phosphodiester bond","Ester bond"],a:0},
+{t:"Proteins",q:"Denaturation of a protein commonly disrupts its:",o:["Amino acid sequence in every case","Higher levels of structure without normally breaking the peptide backbone","Elemental composition","Number of amino acids by removing all of them"],a:1},
+{t:"Carbohydrates",q:"The simplest carbohydrates are:",o:["Polysaccharides","Disaccharides","Monosaccharides","Glycoproteins"],a:2},
+{t:"Carbohydrates",q:"Glucose is classified as a:",o:["Hexose monosaccharide","Pentose disaccharide","Fatty acid","Polypeptide"],a:0},
+{t:"Carbohydrates",q:"Which of the following is a disaccharide?",o:["Glucose","Fructose","Ribose","Maltose"],a:3},
+{t:"Carbohydrates",q:"Sucrose is composed of:",o:["Glucose and fructose","Glucose and galactose","Two glucose molecules","Fructose and ribose"],a:0},
+{t:"Carbohydrates",q:"Lactose is composed of:",o:["Glucose and fructose","Glucose and galactose","Two fructose molecules","Galactose and ribose"],a:1},
+{t:"Carbohydrates",q:"The bond joining monosaccharide units in carbohydrates is called a:",o:["Peptide bond","Ester bond","Glycosidic bond","Disulfide bond"],a:2},
+{t:"Carbohydrates",q:"The main storage polysaccharide in animals is:",o:["Cellulose","Starch","Glycogen","Chitin"],a:2},
+{t:"Carbohydrates",q:"Which polysaccharide is a major structural component of plant cell walls?",o:["Glycogen","Cellulose","Amylopectin","Inulin"],a:1},
+{t:"Carbohydrates",q:"Starch is composed mainly of:",o:["Glucose units","Amino acids","Fatty acids","Nucleotides"],a:0},
+{t:"Carbohydrates",q:"A reducing sugar is able to:",o:["Donate electrons to a suitable oxidizing agent under test conditions","Form peptide bonds","Dissolve only in fats","Contain no oxygen"],a:0},
+{t:"Enzymes",q:"Most enzymes are:",o:["Carbohydrates","Proteins","Triglycerides","Mineral salts"],a:1},
+{t:"Enzymes",q:"The main function of an enzyme is to:",o:["Increase activation energy","Lower activation energy and speed up a reaction","Change the equilibrium constant","Get permanently consumed in the reaction"],a:1},
+{t:"Enzymes",q:"The region of an enzyme where the substrate binds and reaction occurs is the:",o:["Allosteric gene","Active site","Peptide terminus","Lipid tail"],a:1},
+{t:"Enzymes",q:"The substance upon which an enzyme acts is called the:",o:["Product","Cofactor","Substrate","Inhibitor"],a:2},
+{t:"Enzymes",q:"A cofactor is best described as:",o:["A non-protein component required for activity of some enzymes","The product of every enzyme reaction","A type of carbohydrate storage","A permanently inactive enzyme"],a:0},
+{t:"Enzymes",q:"A competitive inhibitor typically:",o:["Binds at the active site and competes with the substrate","Destroys the enzyme's amino acid sequence","Always increases Vmax","Binds only to the product"],a:0},
+{t:"Enzymes",q:"For a typical enzyme-catalysed reaction, increasing substrate concentration at fixed enzyme concentration will eventually:",o:["Cause the enzyme to disappear","Saturate the enzyme and approach a maximum rate","Make the reaction rate fall to zero immediately","Change the enzyme into a substrate"],a:1},
+{t:"Enzymes",q:"The optimum pH of an enzyme is the pH at which it:",o:["Has its highest catalytic activity under the stated conditions","Is always completely denatured","Has no active site","Must be identical to pH 7 for every enzyme"],a:0},
+{t:"Enzymes",q:"Which statement about enzymes is correct?",o:["Each enzyme works equally well on every substrate","Enzymes are not affected by temperature","Enzymes generally show substrate specificity","Enzymes change the overall free-energy difference of a reaction"],a:2}
+{t:"Enzymes",q:"Which enzyme class catalyses the transfer of a functional group from one molecule to another?",o:["Oxidoreductases","Transferases","Hydrolases","Ligases"],a:1},
+];
+
+let index=0, remaining=60, interval=null, answers=Array(questions.length).fill(null), candidate="";
+const $=id=>document.getElementById(id);
+function show(id){$("intro").classList.add("hidden");$("exam").classList.add("hidden");$("results").classList.add("hidden");$(id).classList.remove("hidden")}
+function startExam(){
+ candidate=$("candidate").value.trim();
+ if(!candidate){$("candidate").focus();alert("Please enter your name before starting.");return;}
+ $("candidateLabel").textContent=candidate;
+ show("exam");renderQuestion();
+}
+function renderQuestion(){
+ const item=questions[index];remaining=60;
+ $("qnum").textContent=index+1;$("topic").textContent=item.t;
+ $("question").textContent=item.q;$("bar").style.width=(index/questions.length*100)+"%";
+ $("options").innerHTML="";
+ item.o.forEach((option,i)=>{
+   const b=document.createElement("button");b.className="option"+(answers[index]===i?" selected":"");
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+   const txt=document.createElement("span");txt.textContent=option;b.append(letter,txt);
+   b.addEventListener("click",()=>{answers[index]=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});
+   $("options").appendChild(b);
+ });
+ $("next").textContent=index===questions.length-1?"Submit examination":"Next question";
+ updateTimer();clearInterval(interval);interval=setInterval(()=>{remaining--;updateTimer();if(remaining<=0)advance()},1000);
+}
+function updateTimer(){$("timer").textContent="00:"+String(Math.max(remaining,0)).padStart(2,"0");$("timer").classList.toggle("warn",remaining<=10)}
+function advance(){clearInterval(interval);if(index<questions.length-1){index++;renderQuestion()}else finish()}
+function finish(){
+ clearInterval(interval);let correct=0;
+ questions.forEach((q,i)=>{if(answers[i]===q.a)correct++});
+ const wrong=questions.length-correct,pct=Math.round(correct/questions.length*100);
+ show("results");$("resultTitle").textContent=candidate+"'s result";$("score").textContent=correct+"/50";
+ $("summary").textContent=pct>=80?"Excellent work. Review the explanations and keep practising.":pct>=60?"Good effort. Review the topics you missed and practise again.":"Keep practising. Use the review below to identify topics that need more revision.";
+ $("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("percent").textContent=pct+"%";
+ $("review").innerHTML="";
+ questions.forEach((q,i)=>{
+  const d=document.createElement("div");d.className="review";
+  const status=answers[i]===q.a;
+  const head=document.createElement("div");head.className=status?"correct":"incorrect";
+  head.textContent=(i+1)+". "+(status?"Correct":"Incorrect / unanswered")+" · "+q.t;
+  const question=document.createElement("p");question.textContent=q.q;
+  const yours=document.createElement("p");yours.className="small";yours.textContent="Your answer: "+(answers[i]===null?"No answer":String.fromCharCode(65+answers[i])+". "+q.o[answers[i]]);
+  const right=document.createElement("p");right.className="small";right.textContent="Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a];
+  d.append(head,question,yours,right);$("review").appendChild(d);
+ });
+}
+$("start").addEventListener("click",startExam);$("next").addEventListener("click",advance);
+$("toggleReview").addEventListener("click",()=>{$("review").classList.toggle("hidden");$("toggleReview").textContent=$("review").classList.contains("hidden")?"Show answer review":"Hide answer review"});
+</script>
+</body>
+</html>
