@@ -116,6 +116,88 @@ const questions = [
 {t:"Enzymes",q:"A competitive inhibitor typically:",o:["Binds at the active site and competes with the substrate","Destroys the enzyme's amino acid sequence","Always increases Vmax","Binds only to the product"],a:0},
 {t:"Enzymes",q:"For a typical enzyme-catalysed reaction, increasing substrate concentration at fixed enzyme concentration will eventually:",o:["Cause the enzyme to disappear","Saturate the enzyme and approach a maximum rate","Make the reaction rate fall to zero immediately","Change the enzyme into a substrate"],a:1},
 {t:"Enzymes",q:"The optimum pH of an enzyme is the pH at which it:",o:["Has its highest catalytic activity under the stated conditions","Is always completely denatured","Has no active site","Must be identical to pH 7 for every enzyme"],a:0},
+{t:"Enzymes",q:"Which statement about enzymes is correct?",o:["Each enzyme works equally well on every substrate","Enzymes are not affected by temperature","Enzymes generally show substrate specificity","Enzymes change the overall free-energy difference of a reaction"],a:2},
+{t:"Enzymes",q:"Which enzyme class catalyses the transfer of a functional group from one molecule to another?",o:["Oxidoreductases","Transferases","Hydrolases","Ligases"],a:1},
+];
+
+let index=0, remaining=60, interval=null, answers=Array(questions.length).fill(null), candidate="";
+const $=id=>document.getElementById(id);
+function show(id){$("intro").classList.add("hidden");$("exam").classList.add("hidden");$("results").classList.add("hidden");$(id).classList.remove("hidden")}
+function startExam(){
+ candidate=$("candidate").value.trim();
+ if(!candidate){$("candidate").focus();alert("Please enter your name before starting.");return;}
+ $("candidateLabel").textContent=candidate;
+ show("exam");renderQuestion();
+}
+function renderQuestion(){
+ const item=questions[index];remaining=60;
+ $("qnum").textContent=index+1;$("topic").textContent=item.t;
+ $("question").textContent=item.q;$("bar").style.width=(index/questions.length*100)+"%";
+ $("options").innerHTML="";
+ item.o.forEach((option,i)=>{
+   const b=document.createElement("button");b.className="option"+(answers[index]===i?" selected":"");
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+   const txt=document.createElement("span");txt.textContent=option;b.append(letter,txt);
+   b.addEventListener("click",()=>{answers[index]=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});
+   $("options").appendChild(b);
+ });
+ $("next").textContent=index===questions.length-1?"Submit examination":"Next question";
+ updateTimer();clearInterval(interval);interval=setInterval(()=>{remaining--;updateTimer();if(remaining<=0)advance()},1000);
+}
+function updateTimer(){$("timer").textContent="00:"+String(Math.max(remaining,0)).padStart(2,"0");$("timer").classList.toggle("warn",remaining<=10)}
+function advance(){clearInterval(interval);if(index<questions.length-1){index++;renderQuestion()}else finish()}
+function finish(){
+ clearInterval(interval);let correct=0;
+ questions.forEach((q,i)=>{if(answers[i]===q.a)correct++});
+ const wrong=questions.length-correct,pct=Math.round(correct/questions.length*100);
+ show("results");$("resultTitle").textContent=candidate+"'s result";$("score").textContent=correct+"/50";
+ $("summary").textContent=pct>=80?"Excellent work. Review the explanations and keep practising.":pct>=60?"Good effort. Review the topics you missed and practise again.":"Keep practising. Use the review below to identify topics that need more revision.";
+ $("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("percent").textContent=pct+"%";
+ $("review").innerHTML="";
+ questions.forEach((q,i)=>{
+  const d=document.createElement("div");d.className="review";
+  const status=answers[i]===q.a;
+  const head=document.createElement("div");head.className=status?"correct":"incorrect";
+  head.textContent=(i+1)+". "+(status?"Correct":"Incorrect / unanswered")+" · "+q.t;
+  const question=document.createElement("p");question.textContent=q.q;
+  const yours=document.createElement("p");yours.className="small";yours.textContent="Your answer: "+(answers[i]===null?"No answer":String.fromCharCode(65+answers[i])+". "+q.o[answers[i]]);
+  const right=document.createElement("p");right.className="small";right.textContent="Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a];
+  d.append(head,question,yours,right);$("review").appendChild(d);
+ });
+}
+$("start").addEventListener("click",startExam);$("next").addEventListener("click",advance);
+$("toggleReview").addEventListener("click",()=>{$("review").classList.toggle("hidden");$("toggleReview").textContent=$("review").classList.contains("hidden")?"Show answer review":"Hide answer review"});
+</script>
+</body>
+</html> essential because they:",o:["Cannot be synthesized adequately by the human body and must be obtained from the diet","Are found only in the liver","Are not used by cells","Contain no double bonds"],a:0},
+{t:"Proteins",q:"The basic building blocks of proteins are:",o:["Monosaccharides","Nucleotides","Amino acids","Fatty acids"],a:2},
+{t:"Proteins",q:"A peptide bond forms between the:",o:["Two amino groups","Carboxyl group of one amino acid and amino group of another","Two R groups only","Two phosphate groups"],a:1},
+{t:"Proteins",q:"Which part of an amino acid differs among the standard amino acids?",o:["The alpha carbon","The amino group","The carboxyl group","The side chain (R group)"],a:3},
+{t:"Proteins",q:"At physiological pH, many free amino acids exist predominantly as:",o:["Zwitterions","Completely uncharged molecules","Strongly nonpolar gases","Fatty acid salts"],a:0},
+{t:"Proteins",q:"The primary structure of a protein refers to its:",o:["Overall three-dimensional shape","Sequence of amino acids","Arrangement of several subunits","Alpha helices only"],a:1},
+{t:"Proteins",q:"Alpha helices and beta-pleated sheets are examples of:",o:["Primary structure","Secondary structure","Tertiary structure only","Quaternary structure"],a:1},
+{t:"Proteins",q:"The tertiary structure of a protein describes its:",o:["Linear amino acid sequence","Local peptide-bond formation","Overall three-dimensional folding of one polypeptide chain","Number of chromosomes"],a:2},
+{t:"Proteins",q:"Quaternary structure is present in a protein that:",o:["Contains only one amino acid","Has multiple polypeptide subunits associated together","Has no peptide bonds","Is always a membrane lipid"],a:1},
+{t:"Proteins",q:"Which interaction can form a covalent cross-link between cysteine residues?",o:["Disulfide bond","Glycosidic bond","Phosphodiester bond","Ester bond"],a:0},
+{t:"Proteins",q:"Denaturation of a protein commonly disrupts its:",o:["Amino acid sequence in every case","Higher levels of structure without normally breaking the peptide backbone","Elemental composition","Number of amino acids by removing all of them"],a:1},
+{t:"Carbohydrates",q:"The simplest carbohydrates are:",o:["Polysaccharides","Disaccharides","Monosaccharides","Glycoproteins"],a:2},
+{t:"Carbohydrates",q:"Glucose is classified as a:",o:["Hexose monosaccharide","Pentose disaccharide","Fatty acid","Polypeptide"],a:0},
+{t:"Carbohydrates",q:"Which of the following is a disaccharide?",o:["Glucose","Fructose","Ribose","Maltose"],a:3},
+{t:"Carbohydrates",q:"Sucrose is composed of:",o:["Glucose and fructose","Glucose and galactose","Two glucose molecules","Fructose and ribose"],a:0},
+{t:"Carbohydrates",q:"Lactose is composed of:",o:["Glucose and fructose","Glucose and galactose","Two fructose molecules","Galactose and ribose"],a:1},
+{t:"Carbohydrates",q:"The bond joining monosaccharide units in carbohydrates is called a:",o:["Peptide bond","Ester bond","Glycosidic bond","Disulfide bond"],a:2},
+{t:"Carbohydrates",q:"The main storage polysaccharide in animals is:",o:["Cellulose","Starch","Glycogen","Chitin"],a:2},
+{t:"Carbohydrates",q:"Which polysaccharide is a major structural component of plant cell walls?",o:["Glycogen","Cellulose","Amylopectin","Inulin"],a:1},
+{t:"Carbohydrates",q:"Starch is composed mainly of:",o:["Glucose units","Amino acids","Fatty acids","Nucleotides"],a:0},
+{t:"Carbohydrates",q:"A reducing sugar is able to:",o:["Donate electrons to a suitable oxidizing agent under test conditions","Form peptide bonds","Dissolve only in fats","Contain no oxygen"],a:0},
+{t:"Enzymes",q:"Most enzymes are:",o:["Carbohydrates","Proteins","Triglycerides","Mineral salts"],a:1},
+{t:"Enzymes",q:"The main function of an enzyme is to:",o:["Increase activation energy","Lower activation energy and speed up a reaction","Change the equilibrium constant","Get permanently consumed in the reaction"],a:1},
+{t:"Enzymes",q:"The region of an enzyme where the substrate binds and reaction occurs is the:",o:["Allosteric gene","Active site","Peptide terminus","Lipid tail"],a:1},
+{t:"Enzymes",q:"The substance upon which an enzyme acts is called the:",o:["Product","Cofactor","Substrate","Inhibitor"],a:2},
+{t:"Enzymes",q:"A cofactor is best described as:",o:["A non-protein component required for activity of some enzymes","The product of every enzyme reaction","A type of carbohydrate storage","A permanently inactive enzyme"],a:0},
+{t:"Enzymes",q:"A competitive inhibitor typically:",o:["Binds at the active site and competes with the substrate","Destroys the enzyme's amino acid sequence","Always increases Vmax","Binds only to the product"],a:0},
+{t:"Enzymes",q:"For a typical enzyme-catalysed reaction, increasing substrate concentration at fixed enzyme concentration will eventually:",o:["Cause the enzyme to disappear","Saturate the enzyme and approach a maximum rate","Make the reaction rate fall to zero immediately","Change the enzyme into a substrate"],a:1},
+{t:"Enzymes",q:"The optimum pH of an enzyme is the pH at which it:",o:["Has its highest catalytic activity under the stated conditions","Is always completely denatured","Has no active site","Must be identical to pH 7 for every enzyme"],a:0},
 {t:"Enzymes",q:"Which statement about enzymes is correct?",o:["Each enzyme works equally well on every substrate","Enzymes are not affected by temperature","Enzymes generally show substrate specificity","Enzymes change the overall free-energy difference of a reaction"],a:2}
 {t:"Enzymes",q:"Which enzyme class catalyses the transfer of a functional group from one molecule to another?",o:["Oxidoreductases","Transferases","Hydrolases","Ligases"],a:1},
 ];
